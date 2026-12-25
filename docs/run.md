@@ -112,8 +112,8 @@ docker stats -a --no-trunc
 
 For more detail in the logs, set the `OVOS_DEFAULT_LOG_LEVEL` environment variable of the service.
 The server does not read the `log_level` key of `mycroft.conf`.
-The variable works on a server built with `ALPHA=true`.
-A server built with `ALPHA=false` sets its own log level, `ERROR`.
+The variable works on a server built with `ALPHA=true`, and on an ONNX ASR image that you build.
+A server of another engine, built with `ALPHA=false`, sets its own log level, `ERROR`.
 
 Put this text in `docker-compose.override.yml`, next to `docker-compose.yml`. Use the service name of your server.
 

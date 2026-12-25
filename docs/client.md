@@ -45,7 +45,7 @@ The [technical manual](https://openvoiceos.github.io/beta-technical-manual/stt-s
 
 ## Send a test request
 
-A server built with `ALPHA=true` reads raw PCM audio from the body of the request.
+A server built with `ALPHA=true`, and an ONNX ASR image that you build, read raw PCM audio from the body of the request.
 The defaults are a `sample_rate` of 16000 Hz and a `sample_width` of 2 bytes. Send one channel.
 
 ```bash

@@ -18,7 +18,8 @@ Build the base image first: `base/Dockerfile`, `base/Dockerfile.cuda` or `base/D
 ## Use the prerelease packages
 
 Pass `--build-arg ALPHA=true` to the engine images.
-Most Dockerfiles have `ALPHA=false` as the default, which installs without prereleases.
+Most Dockerfiles have `ALPHA=false` as the default, which calls pip without `--pre`.
+The ONNX ASR images install the `dev` branch of the server with each value of `ALPHA`.
 `ovos-stt-http-server` 0.1.4 on PyPI requires `ovos-plugin-manager` below 1.0.0.
 `ovos-stt-plugin-fasterwhisper` 0.4.0 requires `ovos-plugin-manager` 2.1.0 or later.
 pip cannot install these two releases together.
