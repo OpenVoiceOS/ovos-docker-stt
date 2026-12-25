@@ -116,7 +116,7 @@ docker stats -a --no-trunc
 For more detail in the logs, set the `OVOS_DEFAULT_LOG_LEVEL` environment variable of the service.
 The server does not read the `log_level` key of `mycroft.conf`.
 The variable works on an image that you build with `ALPHA=true`, and on an ONNX ASR image that you build.
-It has no effect on the Vosk, Faster Whisper, Chromium and Citrinet images in the registry, which hold an older server.
+It has no effect on the Vosk, Faster Whisper, Chromium, Citrinet and MyNorthAI images in the registry, which hold an older server.
 The ROCm images of Whisper, MyNorthAI and Catalan Whisper are different: the variable has no effect on them.
 It also has no effect on a server of another engine built with `ALPHA=false`, except the NeMo server.
 These servers set their own log level, `ERROR`.

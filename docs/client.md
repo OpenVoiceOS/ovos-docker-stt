@@ -64,6 +64,7 @@ curl --data-binary @speech.wav "http://localhost:8081/stt?lang=en-US"
 ```
 
 The answer is the transcript as plain text.
+The Vosk, Faster Whisper CPU, Deepgram and MyNorthAI images in the registry send it as a JSON string, in double quotes.
 The interactive API page of the server is at `/docs` on the same port.
 The NeMo server built with `ALPHA=false` has no such page.
 

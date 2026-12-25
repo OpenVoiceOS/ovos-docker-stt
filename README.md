@@ -55,8 +55,8 @@ curl http://localhost:8081/status
 
 `docker-compose.cuda.yml` is for NVIDIA GPUs and `docker-compose.rocm.yml` is for AMD GPUs.
 
-Set a `model` before you start a Faster Whisper server.
-The model name in its image is one that `faster-whisper` rejects.
+The Faster Whisper images in the registry use the default model of the plugin.
+An image that you build names a model that `faster-whisper` rejects, so set a `model` before you start it.
 [Configuration](docs/configuration.md#faster-whisper-model-name) shows the setting.
 
 A Deepgram server needs your API key in `mycroft.conf`.

@@ -13,7 +13,7 @@ This page shows how to change the model or an engine setting of a server.
 
 An image that you build with `ALPHA=true` reads the section of its engine, `stt.<plugin name>`.
 The images in the registry, except the ONNX ASR images, hold an older server: they read the section that `stt.module` names.
-An ONNX ASR image that you build does this with each value of `ALPHA`.
+An ONNX ASR image that you build reads the section of its engine with each value of `ALPHA`.
 The ROCm images of Whisper, MyNorthAI and Catalan Whisper are different: they read the section that `stt.module` names, with each value of `ALPHA`.
 Two files set the section of an engine:
 
@@ -34,6 +34,7 @@ For such a server, set `stt.module` to the engine of the image.
 One `stt.module` value in your file applies to all services.
 The NeMo server built with `ALPHA=false` is different: it reads no engine section.
 The global `lang` key is the language of a request that has no `lang` parameter.
+The Vosk, Faster Whisper CPU, Deepgram and MyNorthAI images in the registry ignore this key for a request: they use `en-us`. Send `lang` in each request to them.
 
 ### Apply a change
 
@@ -47,12 +48,16 @@ docker compose restart ovos_stt_fasterwhisper
 
 `faster-whisper` accepts its own model names, for example `medium` or `large-v3-turbo`.
 It also accepts a Hugging Face repository identifier or a local path.
-The images set `whisper-medium` or `whisper-large-v3-turbo`, and `faster-whisper` rejects these two names with `Invalid model size`.
+An image that you build sets `whisper-medium` or `whisper-large-v3-turbo`, and `faster-whisper` rejects these two names with `Invalid model size`.
+The Faster Whisper images in the registry contain no configuration file. They use the default model of the plugin until your file sets `stt.module` and a `model`.
+The CPU image in the registry accepts only the names from `tiny` to `large-v3`. It rejects `large-v3-turbo`, a repository identifier and a local path.
+With `stt.module` set, the other servers in the registry that share the folder read this section too. Give them another `CONFIG_FOLDER`.
 Set a valid name in your `mycroft.conf`:
 
 ```json
 {
   "stt": {
+    "module": "ovos-stt-plugin-fasterwhisper",
     "ovos-stt-plugin-fasterwhisper": {
       "model": "medium"
     }
@@ -78,6 +83,7 @@ Without an NVIDIA GPU, keep the CPU image and its default `compute_type`, `int8`
 | `hitz/gpu.conf` | `hitz` ROCm | `stt_eu_conformer_ctc_large` | `use_cuda`: `true` |
 | `nemo/gpu.conf` | `nemo` ROCm | not set | `use_cuda`: `true` |
 
+The table describes the images that you build. The Faster Whisper and MyNorthAI images in the registry contain no configuration file.
 The Chromium, Citrinet, Deepgram and Vosk images contain no configuration file.
 The NeMo, Citrinet and Vosk plugins select a model from the language when `model` is not set.
 

@@ -33,6 +33,8 @@ The `ovos_stt_deepgram` service has no `build` key, so `docker compose build` do
 
 These services are in `docker-compose.cuda.yml`.
 Configure your container engine for NVIDIA GPUs before you start them.
+The Faster Whisper and MyNorthAI images in the registry contain no configuration file, so they use the CPU until your `mycroft.conf` sets `use_cuda` to `true` in the section that `stt.module` names.
+The MyNorthAI image in the registry runs the engine `ovos-stt-plugin-MyNorthAI`. The table shows the engine of the Dockerfile.
 
 | Service | Image | Host port | Engine | Dockerfile |
 |---|---|---|---|---|
@@ -78,7 +80,7 @@ The `mynorthai` images load a Portuguese model, `project-aina-whisper` a Catalan
 
 | Engine | Limit |
 |---|---|
-| Faster Whisper | The model name in each image is one that `faster-whisper` rejects. See [Configuration](configuration.md#faster-whisper-model-name). |
+| Faster Whisper | The model name in each image that you build is one that `faster-whisper` rejects. The images in the registry contain no model name and use the default model of the plugin. See [Configuration](configuration.md#faster-whisper-model-name). |
 | Chromium | The plugin sends the audio to the Google speech API with a built-in key. You can set your own `key`. |
 | Deepgram | The plugin needs your API key. Without `stt.ovos-stt-plugin-deepgram.key`, it stops with `Api key for deepgram not set in mycroft.conf`. With the image in the registry, also [set `stt.module`](configuration.md#keys-outside-the-engine-section) to `ovos-stt-plugin-deepgram`. |
 | MyNorthAI on a CPU | `mynorthai/cpu.conf` sets `use_cuda` to `true`. Without a GPU, the plugin logs an error and uses the CPU. |
