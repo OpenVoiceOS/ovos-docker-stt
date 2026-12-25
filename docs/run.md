@@ -12,11 +12,14 @@ This page shows how to start, update and examine the servers.
 ## Start a stack
 
 There is one compose file for each hardware type. Select the file for your hardware.
+The registry has no ROCm images, so compose builds them.
+Before you use `docker-compose.rocm.yml`, [build the ROCm base image](build.md#build-commands).
+The HiTZ image does not build, so give the names of the other ROCm services to `up`, for example `ovos_stt_whisper_rocm`.
 
 ```bash
 docker compose up -d
 docker compose -f docker-compose.cuda.yml up -d
-docker compose -f docker-compose.rocm.yml up -d
+docker compose -f docker-compose.rocm.yml up -d ovos_stt_whisper_rocm
   # Or:
 podman-compose up -d
 ```
@@ -112,7 +115,8 @@ docker stats -a --no-trunc
 
 For more detail in the logs, set the `OVOS_DEFAULT_LOG_LEVEL` environment variable of the service.
 The server does not read the `log_level` key of `mycroft.conf`.
-The variable works on a server built with `ALPHA=true`, and on an ONNX ASR image that you build.
+The variable works on an image that you build with `ALPHA=true`, and on an ONNX ASR image that you build.
+It has no effect on the Vosk, Faster Whisper, Chromium and Citrinet images in the registry, which hold an older server.
 The ROCm images of Whisper, MyNorthAI and Catalan Whisper are different: the variable has no effect on them.
 It also has no effect on a server of another engine built with `ALPHA=false`, except the NeMo server.
 These servers set their own log level, `ERROR`.

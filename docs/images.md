@@ -80,7 +80,7 @@ The `mynorthai` images load a Portuguese model, `project-aina-whisper` a Catalan
 |---|---|
 | Faster Whisper | The model name in each image is one that `faster-whisper` rejects. See [Configuration](configuration.md#faster-whisper-model-name). |
 | Chromium | The plugin sends the audio to the Google speech API with a built-in key. You can set your own `key`. |
-| Deepgram | The plugin needs your API key. Without `stt.ovos-stt-plugin-deepgram.key`, it stops with `Api key for deepgram not set in mycroft.conf`. |
+| Deepgram | The plugin needs your API key. Without `stt.ovos-stt-plugin-deepgram.key`, it stops with `Api key for deepgram not set in mycroft.conf`. With the image in the registry, also [set `stt.module`](configuration.md#keys-outside-the-engine-section) to `ovos-stt-plugin-deepgram`. |
 | MyNorthAI on a CPU | `mynorthai/cpu.conf` sets `use_cuda` to `true`. Without a GPU, the plugin logs an error and uses the CPU. |
 
 ## Build and architecture limits

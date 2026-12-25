@@ -31,14 +31,15 @@ docker compose up -d ovos_stt_vosk
 podman-compose up -d ovos_stt_vosk
 ```
 
-The server downloads a model on its first start. After the download, ask for its status.
+Ask the server for its status.
+The server downloads a model on its first start or on its first request, so the first transcript can take longer.
 
 ```bash
 curl http://localhost:8081/status
 ```
 
 ```json
-{"status":"ok","plugin":"ovos-stt-plugin-vosk","lang_plugin":null}
+{"status":"ok","plugin":"ovos-stt-plugin-vosk","gradio":false}
 ```
 
 ## Images in `docker-compose.yml`

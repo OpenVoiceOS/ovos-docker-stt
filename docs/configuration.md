@@ -11,7 +11,8 @@ This page shows how to change the model or an engine setting of a server.
 
 ## Where the settings come from
 
-A server built with `ALPHA=true` reads the section of its engine, `stt.<plugin name>`.
+An image that you build with `ALPHA=true` reads the section of its engine, `stt.<plugin name>`.
+The images in the registry, except the ONNX ASR images, hold an older server: they read the section that `stt.module` names.
 An ONNX ASR image that you build does this with each value of `ALPHA`.
 The ROCm images of Whisper, MyNorthAI and Catalan Whisper are different: they read the section that `stt.module` names, with each value of `ALPHA`.
 Two files set the section of an engine:
@@ -28,7 +29,7 @@ For example, `stt.ovos-stt-plugin-whisper.model` changes the Whisper, MyNorthAI 
 
 Each image names its engine on the command line.
 On a server that reads the section of its engine, the `stt.module` key selects nothing.
-A server of another engine built with `ALPHA=false`, and the ROCm images of Whisper, MyNorthAI and Catalan Whisper, read the section that `stt.module` names.
+A server of another engine built with `ALPHA=false`, the ROCm images of Whisper, MyNorthAI and Catalan Whisper, and the images in the registry except ONNX ASR, read the section that `stt.module` names.
 For such a server, set `stt.module` to the engine of the image.
 One `stt.module` value in your file applies to all services.
 The NeMo server built with `ALPHA=false` is different: it reads no engine section.
