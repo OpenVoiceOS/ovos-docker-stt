@@ -105,9 +105,22 @@ for path in ROOT.glob("*/*.conf"):
     model = config.pop("model", "not set")
     keys = ", ".join(f"`{k}`: `{json.dumps(v)}`" for k, v in config.items())
     confs.append((path.relative_to(ROOT).as_posix(), model, keys.strip("`")))
-compare("configuration.md", [(r[0], r[2], r[3]) for r in
-                             rows("docs/configuration.md", ["File", "Used by", "`model`".strip("`"), "Other keys"])[0]],
-        confs)
+table = rows("docs/configuration.md", ["File", "Used by", "model", "Other keys"])[0]
+compare("configuration.md", [(r[0], r[2], r[3]) for r in table], confs)
+
+
+def used_by(conf):
+    """The `Used by` cell of a conf file, from the Dockerfiles that copy it."""
+    directory, name = conf.split("/")
+    copies = f"COPY {name} /etc/mycroft/mycroft.conf"
+    kinds = [kind.split()[-1] for dockerfile, kind in hardware.items()
+             if (ROOT / directory / dockerfile).is_file()
+             and copies in (ROOT / directory / dockerfile).read_text()]
+    return f"{directory} {' and '.join(kinds)}"
+
+
+compare("configuration.md Used by", [(r[0], r[1].replace("`", "")) for r in table],
+        [(c[0], used_by(c[0])) for c in confs])
 
 args, alpha_true = {}, []
 for path in ROOT.glob("*/Dockerfile*"):

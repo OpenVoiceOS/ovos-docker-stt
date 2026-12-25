@@ -36,4 +36,4 @@ Run it after each change to one of those files.
 - `onnx-asr/Dockerfile.cuda` stops if `onnxruntime-gpu` does not fit the CUDA libraries of the base image.
 - The CPU and CUDA ONNX ASR images must keep different `model_dir` values: they load different model files.
 - The `model_dir` values name `/home/ovos`. Change them if the image user changes.
-- An engine image starts `FROM` the base image of its hardware type with the same `TAG`.
+- An engine image starts `FROM` the base image of its hardware type. The `TAG` build argument selects the tag, and its default is `alpha`.

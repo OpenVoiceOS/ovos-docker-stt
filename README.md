@@ -58,6 +58,9 @@ Set a `model` before you start a Faster Whisper server.
 The model name in its image is one that `faster-whisper` rejects.
 [Configuration](docs/configuration.md#faster-whisper-model-name) shows the setting.
 
+A Deepgram server that you build with `ALPHA=true` cannot transcribe.
+See [Images](docs/images.md#engine-limits).
+
 The compose files publish each port on all network interfaces.
 The server asks for no credentials, so use these ports only on a network that you trust.
 
@@ -79,6 +82,6 @@ The server asks for no credentials, so use these ports only on a network that yo
 ## Support
 
 - [Matrix channel](https://matrix.to/#/#openvoiceos:matrix.org)
-- [Open Voice OS documentation](https://openvoiceos.github.io/community-docs/)
-- [Contribute to Open Voice OS](https://openvoiceos.github.io/community-docs/contributing/)
+- [Open Voice OS technical manual](https://openvoiceos.github.io/beta-technical-manual/)
+- [Contribute to Open Voice OS](https://openvoiceos.github.io/beta-technical-manual/contributing/)
 - [Report a bug in these images](https://github.com/OpenVoiceOS/ovos-docker-stt/issues)

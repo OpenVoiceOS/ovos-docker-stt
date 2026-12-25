@@ -3,7 +3,7 @@
 covers: The settings of ovos-stt-plugin-server on the voice assistant, and a test request to a server.
 source: docker-compose.yml, vosk/Dockerfile
 generated: no
-verify: python3 docs/check_examples.py
+verify: grep -q '^curl .*localhost:8081/stt?lang=' docs/client.md && grep -q '"8081:8080"' docker-compose.yml
 see: images.md, run.md
 -->
 

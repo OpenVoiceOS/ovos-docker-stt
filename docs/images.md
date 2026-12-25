@@ -80,12 +80,12 @@ The `mynorthai` images load a Portuguese model, `project-aina-whisper` a Catalan
 |---|---|
 | Faster Whisper | The model name in each image is one that `faster-whisper` rejects. See [Configuration](configuration.md#faster-whisper-model-name). |
 | Chromium | The plugin sends the audio to the Google speech API with a built-in key. You can set your own `key`. |
-| Deepgram | The plugin sends the audio to Deepgram. Without `stt.ovos-stt-plugin-deepgram.key`, it stops with `Api key for deepgram not set in mycroft.conf`. |
+| Deepgram | Without `stt.ovos-stt-plugin-deepgram.key`, the plugin stops with `Api key for deepgram not set in mycroft.conf`. With a key, a server built with `ALPHA=true` cannot transcribe. The plugin accepts only the `AudioData` class of `SpeechRecognition`, and the server sends the class of `ovos-plugin-manager`. |
 | MyNorthAI on a CPU | `mynorthai/cpu.conf` sets `use_cuda` to `true`. Without a GPU, the plugin logs an error and uses the CPU. |
 
 ## Build and architecture limits
 
-- **Deepgram build.** PyPI has no `ovos-stt-plugin-deepgram` package. Build this image with `ALPHA=true`, which installs the plugin from its repository.
+- **Deepgram build.** PyPI has no `ovos-stt-plugin-deepgram` package. Build this image with `ALPHA=true`, which installs the plugin from its repository. This server has the Deepgram limit in [Engine limits](#engine-limits).
 - **ONNX ASR.** The two images are for `linux/amd64` only. The build stops on another architecture.
 - **Faster Whisper on arm64.** [Issue #16](https://github.com/OpenVoiceOS/ovos-docker-stt/issues/16) asks for a `linux/arm64` image.
 

@@ -110,19 +110,29 @@ docker exec -ti ovos_stt_fasterwhisper bash
 docker stats -a --no-trunc
 ```
 
-For more detail in the logs, add these keys to the `mycroft.conf` in `CONFIG_FOLDER`.
-Then restart the containers.
+For more detail in the logs, set the `OVOS_DEFAULT_LOG_LEVEL` environment variable of the service.
+The server does not read the `log_level` key of `mycroft.conf`.
+The variable works on a server built with `ALPHA=true`.
+A server built with `ALPHA=false` sets its own log level, `ERROR`.
 
-```json
-{
-  "log_level": "DEBUG",
-  "logs": {
-    "path": "stdout"
-  }
-}
+Put this text in `docker-compose.override.yml`, next to `docker-compose.yml`. Use the service name of your server.
+
+```yaml
+services:
+  ovos_stt_vosk:
+    environment:
+      OVOS_DEFAULT_LOG_LEVEL: DEBUG
 ```
 
-Check that the file is valid JSON.
+Then make the container again.
+
+```bash
+docker compose up -d ovos_stt_vosk
+```
+
+With `-f docker-compose.cuda.yml` or `-f docker-compose.rocm.yml`, add a second `-f` with the name of your override file.
+
+Check that your `mycroft.conf` is valid JSON.
 
 ```bash
 jq . ~/ovos-tts-stt/config/mycroft.conf

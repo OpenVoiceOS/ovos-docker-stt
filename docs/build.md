@@ -11,7 +11,8 @@ This page shows how to build an image from this repository.
 
 ## Build order
 
-Each engine image starts from a base image with the same tag.
+Each engine image starts from the base image whose tag is the `TAG` build argument.
+The default is `alpha`. For another tag, pass `--build-arg TAG=<tag>`.
 Build the base image first: `base/Dockerfile`, `base/Dockerfile.cuda` or `base/Dockerfile.rocm`.
 
 ## Use the prerelease packages

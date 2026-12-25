@@ -3,7 +3,7 @@
 covers: The reading order of the documentation.
 source: docker-compose.yml, docker-compose.cuda.yml, docker-compose.rocm.yml
 generated: no
-verify: python3 docs/check_examples.py
+verify: cd docs && for f in $(grep -o '([^)]*\.md)' index.md | tr -d '()'); do test -f "$f" || exit 1; done
 see: images.md
 -->
 
