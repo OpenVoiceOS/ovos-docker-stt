@@ -24,6 +24,11 @@ The ONNX ASR images install the `dev` branch of the server with each value of `A
 `ovos-stt-plugin-fasterwhisper` 0.4.0 requires `ovos-plugin-manager` 2.1.0 or later.
 pip cannot install these two releases together.
 
+The ROCm images of Whisper, MyNorthAI and Catalan Whisper pin `combo-lock` to 0.2.6.
+With this pin, pip installs a server that needs `ovos-plugin-manager` below 1.0.0, with each value of `ALPHA`.
+The HiTZ image does not build, because the NeMo plugin needs a later `combo-lock` than the pin.
+The NeMo image does not build with `ALPHA=true` for the same reason.
+
 ## Build commands
 
 Run the commands in the root of the repository. `podman buildx build` takes the same arguments.

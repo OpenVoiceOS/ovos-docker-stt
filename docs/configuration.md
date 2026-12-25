@@ -13,7 +13,8 @@ This page shows how to change the model or an engine setting of a server.
 
 A server built with `ALPHA=true` reads the section of its engine, `stt.<plugin name>`.
 An ONNX ASR image that you build does this with each value of `ALPHA`.
-Two files set this section:
+The ROCm images of Whisper, MyNorthAI and Catalan Whisper are different: they read the section that `stt.module` names, with each value of `ALPHA`.
+Two files set the section of an engine:
 
 1. `/etc/mycroft/mycroft.conf`, which some images contain.
 2. `~/.config/mycroft/mycroft.conf`, which is the `mycroft.conf` in your `CONFIG_FOLDER`.
@@ -26,8 +27,8 @@ For example, `stt.ovos-stt-plugin-whisper.model` changes the Whisper, MyNorthAI 
 ### Keys outside the engine section
 
 Each image names its engine on the command line.
-On a server built with `ALPHA=true`, and on an ONNX ASR image that you build, the `stt.module` key selects nothing.
-A server of another engine, built with `ALPHA=false`, reads the section that `stt.module` names.
+On a server that reads the section of its engine, the `stt.module` key selects nothing.
+A server of another engine built with `ALPHA=false`, and the ROCm images of Whisper, MyNorthAI and Catalan Whisper, read the section that `stt.module` names.
 For such a server, set `stt.module` to the engine of the image.
 One `stt.module` value in your file applies to all services.
 The global `lang` key is the language of a request that has no `lang` parameter.

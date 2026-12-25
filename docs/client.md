@@ -47,6 +47,8 @@ The [technical manual](https://openvoiceos.github.io/beta-technical-manual/stt-s
 
 A server built with `ALPHA=true`, and an ONNX ASR image that you build, read raw PCM audio from the body of the request.
 The defaults are a `sample_rate` of 16000 Hz and a `sample_width` of 2 bytes. Send one channel.
+The ROCm images of Whisper, MyNorthAI and Catalan Whisper are different: they read a WAV file instead, with each value of `ALPHA`.
+A server of another engine built with `ALPHA=false` also reads a WAV file.
 
 ```bash
 curl --data-binary @speech.raw "http://localhost:8081/stt?lang=en-US"

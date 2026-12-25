@@ -58,8 +58,8 @@ Set a `model` before you start a Faster Whisper server.
 The model name in its image is one that `faster-whisper` rejects.
 [Configuration](docs/configuration.md#faster-whisper-model-name) shows the setting.
 
-A Deepgram server that you build with `ALPHA=true` cannot transcribe.
-See [Images](docs/images.md#engine-limits).
+A Deepgram server needs your API key in `mycroft.conf`.
+[Images](docs/images.md#engine-limits) names the key.
 
 The compose files publish each port on all network interfaces.
 The server asks for no credentials, so use these ports only on a network that you trust.
