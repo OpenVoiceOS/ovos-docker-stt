@@ -20,7 +20,7 @@ Engines: `chromium`, `citrinet`, `deepgram`, `fasterwhisper`, `hitz`, `mynorthai
 
 ## Test and lint
 
-The repository has no CI workflow and no test.
+The repository has no test. The workflow `.github/workflows/docs.yml` runs `docs/check_examples.py` on pushes and pull requests to `dev`.
 `docs/check_examples.py` compares the tables in the README and `docs/` with the compose files, the Dockerfiles, the `.conf` files and `.env`.
 It needs only the Python standard library.
 
