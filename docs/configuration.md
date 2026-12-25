@@ -51,7 +51,7 @@ It also accepts a Hugging Face repository identifier or a local path.
 An image that you build sets `whisper-medium` or `whisper-large-v3-turbo`, and `faster-whisper` rejects these two names with `Invalid model size`.
 The Faster Whisper images in the registry contain no configuration file. They use the default model of the plugin until your file sets `stt.module` and a `model`.
 The CPU image in the registry accepts only the names from `tiny` to `large-v3`. It rejects `large-v3-turbo`, a repository identifier and a local path.
-With `stt.module` set, the other servers in the registry that share the folder read this section too. Give them another `CONFIG_FOLDER`.
+With `stt.module` set, the other servers in the registry that share the folder, except ONNX ASR, read this section too. Give them another `CONFIG_FOLDER`.
 Set a valid name in your `mycroft.conf`:
 
 ```json
