@@ -114,7 +114,7 @@ For more detail in the logs, set the `OVOS_DEFAULT_LOG_LEVEL` environment variab
 The server does not read the `log_level` key of `mycroft.conf`.
 The variable works on a server built with `ALPHA=true`, and on an ONNX ASR image that you build.
 The ROCm images of Whisper, MyNorthAI and Catalan Whisper are different: the variable has no effect on them.
-It also has no effect on a server of another engine built with `ALPHA=false`.
+It also has no effect on a server of another engine built with `ALPHA=false`, except the NeMo server.
 These servers set their own log level, `ERROR`.
 
 Put this text in `docker-compose.override.yml`, next to `docker-compose.yml`. Use the service name of your server.

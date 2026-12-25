@@ -56,6 +56,7 @@ curl --data-binary @speech.raw "http://localhost:8081/stt?lang=en-US"
 
 The answer is the transcript as plain text.
 The interactive API page of the server is at `/docs` on the same port.
+The NeMo server built with `ALPHA=false` has no such page.
 
 ---
 [← Prev](configuration.md) · [Home](index.md) · [Next →](build.md)

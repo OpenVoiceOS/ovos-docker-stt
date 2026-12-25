@@ -31,6 +31,7 @@ On a server that reads the section of its engine, the `stt.module` key selects n
 A server of another engine built with `ALPHA=false`, and the ROCm images of Whisper, MyNorthAI and Catalan Whisper, read the section that `stt.module` names.
 For such a server, set `stt.module` to the engine of the image.
 One `stt.module` value in your file applies to all services.
+The NeMo server built with `ALPHA=false` is different: it reads no engine section.
 The global `lang` key is the language of a request that has no `lang` parameter.
 
 ### Apply a change

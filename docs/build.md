@@ -28,6 +28,9 @@ The ROCm images of Whisper, MyNorthAI and Catalan Whisper pin `combo-lock` to 0.
 With this pin, pip installs a server that needs `ovos-plugin-manager` below 1.0.0, with each value of `ALPHA`.
 The HiTZ image does not build, because the NeMo plugin needs a later `combo-lock` than the pin.
 The NeMo image does not build with `ALPHA=true` for the same reason.
+With `ALPHA=false`, pip can install only release 0.0.1 of the server in the NeMo image.
+The NeMo plugin needs `ovos-plugin-manager` 2.1.1 or later, and the later stable releases of the server need a version below 1.0.0.
+Release 0.0.1 has no `/status` page, reads no setting of the engine, and does not declare the `flask` package that it imports.
 
 ## Build commands
 
